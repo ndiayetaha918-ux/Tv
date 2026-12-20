@@ -13,8 +13,10 @@ Parcours principal : **Veille (2)** puis OK, **Accueil (5)**. Retour depuis l'ac
 | L | Mode léger : supprime le flou et fige les animations décoratives |
 | F | Compteur FPS |
 
-- **2 · Veille** : horloge seule sur fond animé (dérive lente + lueurs). Un fichier `vid/veille.mp4` remplace le fond s'il existe.
-- **5 · Accueil** : grand cadre "On reprend ?", liste des reprises de toutes les apps, dock dont les icônes grossissent façon Apple, fondu latéral quand des icônes dépassent.
+- **2 · Veille** : horloge seule sur le fond vivant, logo IVLO TV, OK ouvre l'accueil.
+- **5 · Accueil** : grand cadre "On reprend ?", liste des reprises de toutes les apps, rangée "Mes applications" où l'app choisie monte et affiche son nom. La rangée ne glisse que quand le focus approche d'un bord (transform GPU), avec un fondu latéral du côté où des icônes dépassent.
+
+La veille et l'accueil partagent une seule vidéo en boucle (`vid/veille.mp4`, 20 s, 1080p30, aurore sur un lac de montagne), mise en pause sur les autres écrans, quand l'onglet est caché, et sur l'accueil en mode léger. `img/live-poster.jpg` sert d'image de secours.
 - **1 · Reprendre**, **3 · Grille**, **4 · Halo** : variantes.
 
 ## Faisabilité sur Android TV
@@ -29,6 +31,6 @@ Parcours principal : **Veille (2)** puis OK, **Accueil (5)**. Retour depuis l'ac
 
 Les contenus affichés sont des exemples. Prime Video, Disney+ et Arte ne figurent pas dans Simple Icons ; sur la TV, les icônes viendront des apps installées.
 
-## Crédits photo
+## Visuels
 
-Fonds de la veille et de l'accueil : Wikimedia Commons, fichiers `Moraine Lake 17092005.jpg` et `Moraine Lake-Banff NP.JPG` (licence et auteur à confirmer sur leur page Commons avant toute diffusion). Les autres fonds et visuels sont générés.
+Tous les fonds, vignettes et la vidéo de fond sont générés (canvas + ffmpeg), sans photo tierce. Logos : simple-icons (CC0).

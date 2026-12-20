@@ -6,7 +6,7 @@
 <title>Launchers TV</title>
 <meta name="claude:search" content="Prototype interactif d'écrans d'accueil pour téléviseur (launcher TV) : écran de veille avec grande horloge sur fond animé, accueil avec reprise multi-apps et dock d'applications qui grossissent façon Apple, plus trois variantes. On navigue aux flèches comme avec une télécommande, OK pour ouvrir. Style verre dépoli, coins arrondis, contour de focus qui tourne façon console.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Inter+Tight:wght@200;300;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Inter+Tight:wght@200;300;500;600;700&family=Unbounded:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#f4f6fb;--mut:rgba(244,246,251,.66);--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.45,.55,1)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -18,6 +18,10 @@ svg,img{display:block}
 /* écrans + fonds */
 .screen{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.03);transition:opacity .5s var(--ease),transform .7s var(--ease),visibility 0s .5s;background:#07090d;isolation:isolate}
 .screen.act{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.s2,.s5{background:transparent;transform:none}
+#bg{position:absolute;inset:0;background:#02050b}
+#bg img,#bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bg video{opacity:0;transition:opacity 1.2s}#bg video.ok{opacity:1}
 .screen:not(.act),.screen:not(.act) *{animation-play-state:paused!important}
 .wp,.scrim,.tint{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .wp{background:center/cover no-repeat}
@@ -62,10 +66,10 @@ svg,img{display:block}
 /* rangées défilantes + fondu latéral animé quand du contenu dépasse */
 @property --fl{syntax:"<length>";inherits:false;initial-value:0px}
 @property --fr{syntax:"<length>";inherits:false;initial-value:0px}
-.hs{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;position:relative;padding:22px 24px 64px;margin:-22px -24px -64px;
+.hs{overflow:hidden;position:relative;padding:22px 0 64px;margin:-22px 0 -64px;
  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
  transition:--fl .4s var(--ease),--fr .4s var(--ease)}
-.hs::-webkit-scrollbar{display:none}
+.trk{display:flex;position:relative;width:max-content;padding-inline:24px;transition:transform .5s var(--ease);will-change:transform}
 .hs.ml{--fl:110px}.hs.mr{--fr:110px}
 
 .clk{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
@@ -103,22 +107,12 @@ svg,img{display:block}
 .big p{font-size:21px;margin-top:6px}
 
 /* ---------- 2 · Veille ---------- */
-.live{position:absolute;inset:-3%;z-index:-2;background:center/cover no-repeat;animation:drift 70s ease-in-out infinite alternate;will-change:transform;pointer-events:none}
-@keyframes drift{from{transform:scale(1) translate3d(-1.5%,.8%,0)}to{transform:scale(1.07) translate3d(1.5%,-1%,0)}}
-video.live{inset:0;width:100%;height:100%;object-fit:cover;animation:none;opacity:0;transition:opacity 1.6s}
-video.live.ok{opacity:1}
-.aur{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform}
-.aur.a1{left:-10%;top:-12%;width:1500px;height:620px;background:radial-gradient(closest-side,rgba(90,255,200,.2),transparent);animation:float1 23s ease-in-out infinite alternate}
-.aur.a2{right:-12%;top:8%;width:1200px;height:520px;background:radial-gradient(closest-side,rgba(150,110,255,.16),transparent);animation:float2 31s ease-in-out infinite alternate}
-@keyframes float1{to{transform:translate3d(420px,60px,0) scale(1.15)}}
-@keyframes float2{to{transform:translate3d(-380px,40px,0) scale(.9)}}
-.s2 .scrim{background:radial-gradient(1200px 700px at 50% 46%,rgba(4,10,20,.5),rgba(4,10,20,.18) 75%),linear-gradient(180deg,rgba(4,10,20,.25),rgba(4,10,20,0) 30%,rgba(4,10,20,0) 60%,rgba(4,10,20,.55))}
-.vc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:70px;transition:transform .7s var(--ease),opacity .5s var(--ease)}
+.s2 .scrim{background:radial-gradient(1200px 700px at 50% 46%,rgba(2,6,12,.3),rgba(2,6,12,0) 75%),linear-gradient(180deg,rgba(2,6,12,0) 65%,rgba(2,6,12,.45))}
+.vc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:70px;transition:transform .55s var(--ease),opacity .4s var(--ease)}
 .vdate{font:500 36px "Inter Tight",Inter,sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.86)}
-.bigclk{display:flex;align-items:baseline;font:600 340px/.9 "Inter Tight",Inter,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-top:8px;
+.bigclk{display:flex;align-items:baseline;font:500 340px/.9 "Inter Tight",Inter,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-top:8px;
  background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.78));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 50px rgba(0,0,0,.35))}
-.bigclk .mm{font-weight:200}
-.bigclk .sep{font-weight:200;margin:0 .01em;position:relative;top:-.05em}
+.bigclk .sep{margin:0 .02em;position:relative;top:-.05em}
 .vwx{display:flex;align-items:center;gap:16px;font:400 30px Inter,sans-serif;color:rgba(255,255,255,.9);margin-top:34px}
 .vwx svg{width:46px;height:46px}
 .vwx .mut{font-size:24px;margin-left:6px}
@@ -127,7 +121,13 @@ video.live.ok{opacity:1}
 @keyframes breathe{50%{opacity:.5}}
 .wake.nudge{animation:nudge .5s var(--ease)}
 @keyframes nudge{30%{transform:translate(-50%,-10px)}}
-.s2.out .vc{transform:scale(1.12);opacity:0}
+.s2.out .vc{transform:scale(1.06);opacity:0}
+.s2.enter .vc{animation:vin .8s var(--ease) both}
+@keyframes vin{from{opacity:0;transform:scale(.96)}}
+.brand{display:flex;align-items:center;gap:14px}
+.brand b{font:700 40px/1 Unbounded,Inter,sans-serif;letter-spacing:.03em}
+.brand span{font:600 15px/1 Unbounded,Inter,sans-serif;letter-spacing:.22em;padding:7px 8px 7px 11px;border-radius:9px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.s2 .brand{position:absolute;left:96px;top:64px;opacity:.85;transition:opacity .4s}.s2 .brand b{font-size:30px}.s2.out .brand{opacity:0}
 .s2.out .wake{opacity:0;animation:none}
 
 /* ---------- 3 · Grille ---------- */
@@ -148,7 +148,7 @@ video.live.ok{opacity:1}
 .p3b{padding:0 120px}
 .p3b h2{font-size:34px;font-weight:600;letter-spacing:-.02em;margin-bottom:28px}
 .p3b .row{gap:36px}
-.p3b .hs{margin-inline:-120px;padding-inline:120px}
+.p3b .hs{margin-inline:-120px}.p3b .trk{padding-inline:120px}
 .ban{--r:24px;width:300px;height:170px}
 .ban .gl svg{width:34%;height:46%}
 .fade{position:absolute;left:0;right:0;bottom:0;height:320px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.82) 75%);pointer-events:none;transition:opacity .5s var(--ease);display:flex;align-items:flex-end;justify-content:center;padding-bottom:42px}
@@ -172,7 +172,7 @@ video.live.ok{opacity:1}
 .info .m{display:flex;align-items:center;gap:22px;font-size:24px;margin-top:16px;transition:opacity .25s}
 .info .m .bar{width:260px}
 .swap h1,.swap .m,.swap .ttl,.swap .sub,.swap .src{opacity:0;transform:translateY(8px)}
-.cards{gap:40px;margin:10px -96px -64px;padding-inline:96px}
+.cards{margin:10px -96px -64px}.cards .trk{gap:40px;padding-inline:96px}
 .card{--r:30px;width:520px;height:292px;flex:none;box-shadow:0 26px 50px -20px rgba(0,0,0,.8)}
 .card .src{position:absolute;left:18px;top:18px;font-size:18px}
 .card .src .logo{width:32px;height:32px;border-radius:8px}
@@ -187,12 +187,8 @@ video.live.ok{opacity:1}
 
 /* ---------- 5 · Accueil ---------- */
 .s5{padding:48px 96px}
-.s5 .scrim{background:linear-gradient(180deg,rgba(5,8,14,.62),rgba(5,8,14,.45) 40%,rgba(5,8,14,.82))}
+.s5 .scrim{background:linear-gradient(180deg,rgba(3,6,12,.5),rgba(3,6,12,.38) 40%,rgba(3,6,12,.78))}
 .top5{display:flex;justify-content:space-between;align-items:center;height:84px}
-.hi{display:flex;align-items:center;gap:20px}
-.av5{width:60px;height:60px;border-radius:50%;background:conic-gradient(from 200deg,#ffb36b,#ff5f8a,#6aa8ff,#ffb36b);box-shadow:0 0 0 3px rgba(255,255,255,.55)}
-.hi b{display:block;font-size:30px;font-weight:600;letter-spacing:-.01em}
-.hi .date{display:block;font-size:20px;margin-top:2px}
 .st{display:flex;align-items:center;gap:20px}
 .st .rb{width:64px;height:64px;--r:32px}
 .st .rb svg{width:30px;height:30px}
@@ -222,19 +218,21 @@ video.live.ok{opacity:1}
 .it .bar{height:5px;margin-top:10px;width:220px}
 .it.cur{background-color:rgba(255,255,255,.1)}
 .dock5{position:absolute;left:96px;right:96px;bottom:44px;border-radius:46px;padding:18px 0}
-.dock5 .hs{padding:120px 34px 18px;margin:-120px 0 -18px}
+.dock5 .hs{padding:50px 0 18px;margin:-50px 0 -18px}
+.dock5 .trk{padding-inline:30px}
+.dl{position:absolute;left:96px;bottom:224px;display:flex;align-items:baseline;gap:14px;font-size:28px;font-weight:600}
+.dl span{font-size:24px;font-weight:500;color:var(--mut);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .3s var(--ease)}
+.dl span.on{opacity:1;transform:none}
 .dock5 .row{gap:30px}
-.dock5 .app{width:124px;height:124px;--r:30px;transform-origin:50% 100%;transition:transform .42s var(--spring)}
-.dock5 .app.on{transform:translateY(-22px) scale(1.2)}
-.dock5 .app.n1{transform:translateY(-9px) scale(1.08)}
-.dock5 .app.n2{transform:translateY(-3px) scale(1.025)}
-.dock5 .app .lb{top:auto;bottom:100%;margin:0 0 16px;font-size:19px;padding:6px 14px;border-radius:12px;background:rgba(10,12,18,.6);text-shadow:none}
+.dock5 .app{width:124px;height:124px;--r:30px;transform-origin:50% 100%;transition:transform .32s var(--ease)}
+.dock5 .app.on{transform:translateY(-12px) scale(1.12)}
+.dock5 .app .lb{display:none}
 .dock5 .app.on::after{inset:-9px;border-radius:calc(var(--r) + 9px)}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}}
 .s5.enter .top5{animation:rise .7s var(--ease) both}
 .s5.enter .g5>:first-child{animation:rise .8s var(--ease) .06s both}
 .s5.enter .g5>:last-child{animation:rise .8s var(--ease) .14s both}
-.s5.enter .dock5{animation:rise .8s var(--ease) .22s both}
+.s5.enter .dock5,.s5.enter .dl{animation:rise .8s var(--ease) .22s both}
 
 /* tiroir d'apps */
 #drawer{position:absolute;inset:0;z-index:20;visibility:hidden;transition:visibility 0s .5s}
@@ -249,12 +247,12 @@ video.live.ok{opacity:1}
 .agrid .app{width:160px;height:160px}
 
 /* barre de choix + toast */
-#sw{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:6px;padding:8px;border-radius:40px;font-size:20px;opacity:.25;transition:opacity .4s}
+#sw{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:6px;padding:8px;border-radius:40px;font-size:20px;opacity:0;transition:opacity .4s}
 #sw:hover,#sw.show{opacity:1}
 #sw span{padding:10px 18px;border-radius:30px;cursor:pointer;color:var(--mut);white-space:nowrap}
 #sw span.on{background:rgba(255,255,255,.9);color:#0b0e14;font-weight:600}
 #sw i{width:1px;background:rgba(255,255,255,.2);margin:6px 6px}
-#toast{position:absolute;left:50%;bottom:80px;z-index:40;transform:translate(-50%,30px);opacity:0;padding:22px 40px;border-radius:40px;font-size:28px;font-weight:500;display:flex;align-items:center;gap:18px;transition:.35s var(--ease);background:rgba(20,24,32,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+#toast{position:absolute;left:50%;top:40px;z-index:40;transform:translate(-50%,-24px);opacity:0;padding:22px 40px;border-radius:40px;font-size:28px;font-weight:500;display:flex;align-items:center;gap:18px;transition:.35s var(--ease);background:rgba(20,24,32,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #toast i{width:14px;height:14px;border-radius:50%;background:#fff;animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25;transform:scale(.6)}}
@@ -265,13 +263,14 @@ video.live.ok{opacity:1}
 /* mode léger : plus de flou, halo et fond figés */
 .lite .glass,.lite .src,.lite .go{-webkit-backdrop-filter:none;backdrop-filter:none}
 .lite .glass{background:linear-gradient(160deg,rgba(44,48,58,.85),rgba(24,27,34,.85))}
-.lite .f.on::after,.lite .fade svg,.lite .aur{animation:none}
+.lite .f.on::after,.lite .fade svg{animation:none}
 .lite #drawer .pan{background:#161a22}
-@media (prefers-reduced-motion:reduce){.f.on::after,.fade svg,#toast i,.live,.aur,.wake{animation:none}.screen,.rail,.f{transition-duration:.01s}}
+@media (prefers-reduced-motion:reduce){.f.on::after,.fade svg,#toast i,.wake{animation:none}.screen,.rail,.f{transition-duration:.01s}}
 </style>
 </head>
 <body>
 <div id="stage">
+  <div id="bg"><img src="img/live-poster.jpg" alt=""><video muted loop playsinline preload="auto"></video></div>
   <section class="screen s1" id="v1"></section>
   <section class="screen s2" id="v2"></section>
   <section class="screen s3" id="v3"></section>
@@ -365,12 +364,21 @@ $('#v1').innerHTML=wp(1)+`
 
 /* 2 · Veille : horloge seule sur fond vivant, OK ouvre l'accueil.
    Si un fichier vid/veille.mp4 existe, il remplace le fond animé. */
-$('#v2').innerHTML=`<div class="live" style="background-image:url(img/photo-veille.jpg)"></div><video class="live" muted loop playsinline preload="auto"></video><div class="aur a1"></div><div class="aur a2"></div><div class="scrim"></div>
+/* 2 · Veille : horloge seule sur le fond vivant partagé (#bg), OK ouvre l'accueil */
+$('#v2').innerHTML=`<div class="scrim"></div><div class="brand"><b>IVLO</b><span>TV</span></div>
 <div class="vc"><p class="vdate date">Vendredi 20 décembre</p>
  <div class="bigclk"><span class="hh">10</span><span class="sep">:</span><span class="mm">00</span></div>
  <div class="vwx">${I.wx}<span>12° · Nuageux</span><span class="mut">↑ 15°  ↓ 8°</span></div></div>
 <div class="wake glass"><span>Appuyez sur</span><kbd>OK</kbd><span>pour ouvrir l'accueil</span></div>`;
-{const v=$('#v2 video');v.addEventListener('error',()=>v.remove(),true);v.addEventListener('canplay',()=>{v.play().then(()=>v.classList.add('ok'),()=>{})},{once:true});v.src='vid/veille.mp4'}
+/* fond vivant : une seule vidéo pour la veille et l'accueil, en pause ailleurs */
+const bgv=$('#bg video');let bgOk=false;
+bgv.addEventListener('error',()=>{bgOk=false;bgv.remove()},true);
+bgv.addEventListener('playing',()=>bgv.classList.add('ok'));
+bgv.addEventListener('canplay',()=>{bgOk=true;bgPlay()},{once:true});
+bgv.src='vid/veille.mp4';
+function bgPlay(){if(!bgOk||!bgv.isConnected)return;const on=(view===2||view===5)&&!document.hidden&&!(view===5&&document.body.classList.contains('lite'));
+ if(on){if(bgv.paused)bgv.play().catch(()=>{})}else if(!bgv.paused)bgv.pause()}
+document.addEventListener('visibilitychange',bgPlay);
 
 /* 3 · Grille : la rangée d'apps est sous le pli, on descend pour la faire monter */
 $('#v3').innerHTML=wp(3)+`
@@ -382,7 +390,7 @@ $('#v3').innerHTML=wp(3)+`
   <div class="p3r"><div class="clk">10:00</div><p class="d mut date">Vendredi 20 décembre</p>
    <div class="sq"><div class="f sqb glass" data-name="Wi-Fi">${I.wifi}</div><div class="f sqb glass" data-name="Paramètres">${I.gear}</div></div></div>
  </div>
- <div class="p3b" data-shift="180"><h2>Applications</h2><div class="hs row">${APPS.map(a=>tile(a,'ban')).join('')}</div></div>
+ <div class="p3b" data-shift="180"><h2>Applications</h2><div class="hs"><div class="trk row">${APPS.map(a=>tile(a,'ban')).join('')}</div></div></div>
 </div></div>
 <div class="fade">${I.down}</div>`;
 
@@ -391,13 +399,13 @@ $('#v4').innerHTML=wp(4,tints)+`
 <header class="top"><div><div class="clk">10:00</div><p class="d mut"><span class="date">Vendredi 20 décembre</span> · ${I.wx} 12° nuageux</p></div>
  <div class="qs"><div class="f rb glass" data-name="Recherche">${I.search}</div><div class="f rb glass" data-name="Wi-Fi">${I.wifi}</div><div class="f rb glass" data-name="Paramètres">${I.gear}</div><div class="f rb av" data-name="Profil"></div></div></header>
 <div class="info"><p class="k">On reprend ?</p><h1></h1><div class="m"><span class="a"></span><span class="mut s"></span><div class="bar"><i></i></div><span class="l"></span></div></div>
-<div class="hs cards">${CONT.map((c,i)=>`<div class="f card" data-name="${c.app}" data-ci="${i}" data-tint="${c.tint}"${i?'':' data-start'}><div class="art"><img src="${img(i)}" alt=""></div>${src(c)}<div class="bar"><i style="width:${c.p}%"></i></div><span class="go">${I.play}</span></div>`).join('')}</div>
-<div class="dock4 glass"><div class="hs row">${APPS.slice(0,13).map(a=>tile(a)).join('')}${tile(ALL)}</div></div>`;
+<div class="hs cards"><div class="trk row">${CONT.map((c,i)=>`<div class="f card" data-name="${c.app}" data-ci="${i}" data-tint="${c.tint}"${i?'':' data-start'}><div class="art"><img src="${img(i)}" alt=""></div>${src(c)}<div class="bar"><i style="width:${c.p}%"></i></div><span class="go">${I.play}</span></div>`).join('')}</div></div>
+<div class="dock4 glass"><div class="hs"><div class="trk row">${APPS.slice(0,13).map(a=>tile(a)).join('')}${tile(ALL)}</div></div></div>`;
 
 /* 5 · Accueil : le grand cadre de 1 + toutes les reprises + dock qui grossit */
-$('#v5').innerHTML=`<div class="wp" style="background-image:url(img/photo-accueil.jpg)"></div><div class="scrim"></div>${tints}`+`
+$('#v5').innerHTML=`<div class="scrim"></div>${tints}`+`
 <header class="top5">
- <div class="hi"><span class="av5"></span><div><b class="greet">Bonsoir</b><span class="mut date">Vendredi 20 décembre</span></div></div>
+ <div class="brand"><b>IVLO</b><span>TV</span></div>
  <div class="st"><div class="f rb glass" data-name="Recherche">${I.search}</div><div class="f rb glass" data-name="Wi-Fi">${I.wifi}</div><div class="f rb glass" data-name="Paramètres">${I.gear}</div><div class="wx5">${I.wx}<span>12°</span></div><div class="clk">10:00</div></div>
 </header>
 <div class="g5">
@@ -408,16 +416,16 @@ $('#v5').innerHTML=`<div class="wp" style="background-image:url(img/photo-accuei
   ${CONT.map((c,i)=>`<div class="f it" data-ci="${i}" data-name="${c.app}" data-tint="${c.tint}"><div class="th"><img src="${img(i)}" alt="">${logo(A(c.app))}</div><div><b>${c.t}</b><span class="mut">${c.app} · ${c.left}</span><div class="bar"><i style="width:${c.p}%"></i></div></div></div>`).join('')}
  </div>
 </div>
-<div class="dock5 glass"><div class="hs row">${APPS.slice(0,13).map(a=>tile(a)).join('')}${tile(ALL)}</div></div>`;
+<div class="dl">Mes applications<span></span></div>
+<div class="dock5 glass"><div class="hs"><div class="trk row">${APPS.slice(0,13).map(a=>tile(a)).join('')}${tile(ALL)}</div></div></div>`;
 
 $('#drawer .agrid').innerHTML=APPS.map(a=>tile(a)).join('');
 
 /* horloge : on n'écrit dans le DOM que quand la minute change */
 const pad=n=>String(n).padStart(2,'0');let lastT='';
 function tick(){const d=new Date(),hh=pad(d.getHours()),mm=pad(d.getMinutes()),t=hh+':'+mm;if(t===lastT)return;lastT=t;
- const ds=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),D=ds[0].toUpperCase()+ds.slice(1),h=d.getHours();
- $$('.clk').forEach(e=>e.textContent=t);$$('.date').forEach(e=>e.textContent=D);$('#v2 .hh').textContent=hh;$('#v2 .mm').textContent=mm;
- $('#v5 .greet').textContent=h<5?'Bonne nuit':h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir'}
+ const ds=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),D=ds[0].toUpperCase()+ds.slice(1);
+ $$('.clk').forEach(e=>e.textContent=t);$$('.date').forEach(e=>e.textContent=D);$('#v2 .hh').textContent=hh;$('#v2 .mm').textContent=mm}
 tick();setInterval(tick,1000);
 
 /* mise à l'échelle 1920×1080 */
@@ -426,8 +434,14 @@ function fit(){S=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transfor
 fit();addEventListener('resize',fit);
 
 /* fondu latéral des rangées : seulement du côté où du contenu dépasse */
-function edges(r){const m=r.scrollWidth-r.clientWidth;r.classList.toggle('ml',r.scrollLeft>4);r.classList.toggle('mr',r.scrollLeft<m-4)}
-$$('.hs').forEach(r=>{r.addEventListener('scroll',()=>edges(r),{passive:true});edges(r)});
+/* la rangée glisse par transform (compositeur seul) et uniquement quand l'élément
+   choisi approche du bord : pas de recentrage, donc pas d'aller-retour */
+const hsMax=h=>{const t=h.firstElementChild;return Math.max(0,t.scrollWidth-h.clientWidth)};
+function edges(h){const x=+h.dataset.x||0,m=hsMax(h);h.classList.toggle('ml',x>2);h.classList.toggle('mr',x<m-2)}
+function slide(h,x){x=Math.round(Math.min(Math.max(x,0),hsMax(h)));if(x===(+h.dataset.x||0))return edges(h);h.dataset.x=x;h.firstElementChild.style.transform=`translate3d(${-x}px,0,0)`;edges(h)}
+function reveal(el){const h=el.closest('.hs');if(!h)return;const x=+h.dataset.x||0,W=h.clientWidth,pad=Math.min(220,W*.16),
+ a=el.offsetLeft-x,b=a+el.offsetWidth;if(a<pad)slide(h,x-(pad-a));else if(b>W-pad)slide(h,x+(b-(W-pad)))}
+$$('.hs').forEach(h=>{edges(h);h.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;e.preventDefault();slide(h,(+h.dataset.x||0)+d)},{passive:false})});
 
 /* état */
 let view=2,cur=null,drawer=false,opener=null;
@@ -450,15 +464,14 @@ function tint(c){const sc=$('#v'+view),a=$('.ta',sc),b=$('.tb',sc);if(!c||!a||sc
  const on=sc.dataset.t==='b'?b:a,off=on===a?b:a;
  off.style.background=`radial-gradient(1300px 820px at 30% 38%,${c}a6 0,transparent 65%),radial-gradient(900px 600px at 95% 100%,${c}4d 0,transparent 60%)`;
  off.style.opacity=1;on.style.opacity=0;sc.dataset.t=off===a?'a':'b'}
-/* dock 5 : les voisines grossissent un peu, façon Apple */
-function mag(el){$$('#v5 .n1,#v5 .n2').forEach(e=>e.classList.remove('n1','n2'));const row=el.closest('.dock5 .row');if(!row)return;
- const k=[...row.children],i=k.indexOf(el);[[i-1,'n1'],[i+1,'n1'],[i-2,'n2'],[i+2,'n2']].forEach(([j,c])=>k[j]&&k[j].classList.add(c))}
+/* dock 5 : seule l'app choisie monte, son nom s'affiche à côté de « Mes applications » */
+function dockName(el){const sp=$('#v5 .dl span'),on=!!el.closest('.dock5');sp.classList.toggle('on',on);if(on)sp.textContent=el.dataset.name}
 
 function focus(el,mouse){if(!el)return;cur&&cur.classList.remove('on');cur=el;el.classList.add('on');last[drawer?'d':view]=el;
- const row=el.closest('.hs');if(row&&!mouse)row.scrollTo({left:el.offsetLeft-row.clientWidth/2+el.offsetWidth/2,behavior:'smooth'});
+ if(!mouse)reveal(el);
  const rail=$('.rail',scope());if(rail){const z=el.closest('[data-shift]');rail.style.transform=z?`translateY(-${z.dataset.shift}px)`:'';scope().classList.toggle('down',!!z)}
  if(el.dataset.ci){view===4?info(+el.dataset.ci):view===5&&el.classList.contains('it')&&hero5(+el.dataset.ci)}
- mag(el);tint(el.dataset.tint||(el.dataset.ci&&CONT[el.dataset.ci].tint))}
+ if(view===5&&!drawer)dockName(el);tint(el.dataset.tint||(el.dataset.ci&&CONT[el.dataset.ci].tint))}
 function move(dir){if(!cur)return focus($('[data-start]',scope())||$('.f',scope()));
  const r=cur.getBoundingClientRect(),h=dir==='l'||dir==='r';let best=null,bs=Infinity;
  for(const el of $$('.f',scope())){if(el===cur)continue;const q=el.getBoundingClientRect();
@@ -478,14 +491,16 @@ function closeDrawer(){drawer=false;$('#drawer').classList.remove('open')}
 function back(){if(drawer){closeDrawer();return focus(opener)}
  const st=$('[data-start]',scope());if(view===5&&cur===st)return setView(2);if(st&&cur!==st)focus(st)}
 /* veille -> accueil */
-function wake(){const s=$('#v2');if(s.classList.contains('out'))return;s.classList.add('out');setTimeout(()=>{setView(5);s.classList.remove('out')},380)}
+function wake(){const s=$('#v2');if(s.classList.contains('out'))return;s.classList.add('out');delete last[5];
+ setTimeout(()=>{if(view===2)setView(5)},240);setTimeout(()=>s.classList.remove('out'),900)}
 function setView(n){if(n<1||n>5)return;if(drawer)closeDrawer();
- $$('.screen').forEach((s,i)=>s.classList.toggle('act',i===n-1));view=n;cur&&cur.classList.remove('on');cur=null;mag(document.body);
+ $$('.screen').forEach((s,i)=>s.classList.toggle('act',i===n-1));const from=view;view=n;cur&&cur.classList.remove('on');cur=null;bgPlay();
  $$('#sw [data-v]').forEach(s=>s.classList.toggle('on',+s.dataset.v===n));
  if(location.hash.slice(1)!==names[n])history.replaceState(null,'','#'+names[n]);
  if(n===5){const s=$('#v5');s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter');clearTimeout(setView.e);setView.e=setTimeout(()=>s.classList.remove('enter'),1100)}
- focus(last[n]||$('[data-start]',scope()));$$('.hs',scope()).forEach(edges);
- const sw=$('#sw');sw.classList.add('show');clearTimeout(setView.t);setView.t=setTimeout(()=>sw.classList.remove('show'),1500)}
+ if(n===2&&from!==2){const s=$('#v2');s.classList.remove('out','enter');void s.offsetWidth;s.classList.add('enter');clearTimeout(setView.v);setView.v=setTimeout(()=>s.classList.remove('enter'),900)}
+ focus(last[n]||$('[data-start]',scope()));$$('.hs',scope()).forEach(edges);showSw()}
+function showSw(){const sw=$('#sw');sw.classList.add('show');clearTimeout(showSw.t);showSw.t=setTimeout(()=>sw.classList.remove('show'),2500)}
 
 /* retour en veille après 2 min sans action sur l'accueil */
 let idle;const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(view===5&&!drawer)setView(2)},120000)};
@@ -503,13 +518,18 @@ addEventListener('keydown',e=>{poke();const K={ArrowLeft:'l',ArrowRight:'r',Arro
 $('#v2 .wake').addEventListener('animationend',e=>e.animationName==='nudge'&&e.target.classList.remove('nudge'));
 
 /* souris / tactile : le survol ne fait pas défiler (évite les sauts sous le curseur) */
-stage.addEventListener('pointerover',e=>{const f=e.target.closest('.f');if(f&&f!==cur&&scope().contains(f)&&e.pointerType==='mouse')focus(f,true)});
+/* le focus ne suit la souris que si elle a vraiment bougé : un curseur immobile
+   au-dessus d'une rangée ne vole plus le focus pendant qu'on navigue aux flèches */
+let mouseLive=false,mx=-1,my=-1;
+stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(Math.abs(e.clientX-mx)+Math.abs(e.clientY-my)<3)return;mx=e.clientX;my=e.clientY;mouseLive=true;showSw();
+ const f=e.target.closest('.f');if(f&&f!==cur&&scope().contains(f))focus(f,true)});
+addEventListener('keydown',()=>{mouseLive=false},true);
 stage.addEventListener('click',e=>{poke();if(e.target.closest('#sw'))return;if(view===2&&!drawer)return wake();
  const f=e.target.closest('.f');if(f&&scope().contains(f)){focus(f,true);activate(f)}else if(drawer&&e.target.classList.contains('veil'))back()});
 $$('#sw [data-v]').forEach(s=>s.onclick=()=>setView(+s.dataset.v));
 
 /* mode léger + compteur FPS */
-function lite(){const on=document.body.classList.toggle('lite');$('#liteb').classList.toggle('on',on);try{localStorage.setItem('tv-lite',on?1:0)}catch(_){}}
+function lite(){const on=document.body.classList.toggle('lite');setTimeout(bgPlay);$('#liteb').classList.toggle('on',on);try{localStorage.setItem('tv-lite',on?1:0)}catch(_){}}
 $('#liteb').onclick=lite;
 try{if(localStorage.getItem('tv-lite')==='1')lite()}catch(_){}
 let fpsOn=false;
