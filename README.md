@@ -1,20 +1,30 @@
 # Launchers TV
 
-Prototype de 5 écrans d'accueil pour TV : `index.html` (HTML, CSS, JS, sans framework), `logos.js` (logos Simple Icons, CC0) et `img/` (fonds d'écran et visuels JPEG générés).
+Prototype d'écrans d'accueil pour TV : `index.html` (HTML, CSS, JS, sans framework), `logos.js` (logos Simple Icons, CC0) et `img/` (fonds d'écran et visuels JPEG).
+
+Parcours principal : **Veille (2)** puis OK, **Accueil (5)**. Retour depuis l'accueil ramène en veille, comme 2 minutes sans action.
 
 | Touche | Action |
 |---|---|
 | Flèches | Naviguer (navigation spatiale, comme une télécommande) |
-| OK / Entrée | Ouvrir |
-| Retour / Échap | Fermer le tiroir, revenir au départ |
-| 1 à 5 | Changer de design (`#reprendre`, `#horloge`, `#grille`, `#halo`, `#reprise`) |
-| L | Mode léger : supprime le flou et fige le contour animé (TV peu puissante) |
+| OK / Entrée | Ouvrir ; en veille, ouvre l'accueil |
+| Retour / Échap | Fermer le tiroir, revenir au départ, puis en veille |
+| 1 à 5 | Changer d'écran (`#reprendre`, `#veille`, `#grille`, `#halo`, `#accueil`) |
+| L | Mode léger : supprime le flou et fige les animations décoratives |
 | F | Compteur FPS |
 
-- **1 · Reprendre** : grande carte "On reprend ?" avec le dernier programme, YouTube et Netflix à droite, rangée "Mes apps".
-- **2 · Horloge** : date, grande heure, météo, dock d'apps essentielles, bouton Apps qui ouvre le tiroir.
-- **3 · Grille** : raccourcis, grande heure, Wi-Fi et Paramètres en icônes ; flèche bas pour faire monter la rangée horizontale d'apps.
-- **4 · Halo** : rangée "On reprend ?" multi-apps, le fond prend la couleur de l'élément sélectionné, dock en verre.
-- **5 · Reprise** : le grand cadre de 1 avec la liste des reprises de toutes les apps ; le cadre et la teinte suivent l'élément choisi.
+- **2 · Veille** : horloge seule sur fond animé (dérive lente + lueurs). Un fichier `vid/veille.mp4` remplace le fond s'il existe.
+- **5 · Accueil** : grand cadre "On reprend ?", liste des reprises de toutes les apps, dock dont les icônes grossissent façon Apple, fondu latéral quand des icônes dépassent.
+- **1 · Reprendre**, **3 · Grille**, **4 · Halo** : variantes.
 
-Le rendu est calé sur 1920×1080 et mis à l'échelle de la fenêtre. Les contenus (titres, météo, réseau) sont des exemples. Prime Video, Disney+ et Arte ne figurent pas dans Simple Icons ; sur la TV, les icônes viendront des apps installées.
+## Faisabilité sur Android TV
+
+| Élément | Source réelle |
+|---|---|
+| Apps, icônes, bannières | `PackageManager` (catégorie `LEANBACK_LAUNCHER`) |
+| "En cours sur vos apps" | Canal système Watch Next (`TvContractCompat.WatchNextPrograms`) : titre, épisode, image, position. À vérifier sur la TV : la lecture des programmes des autres apps peut exiger une permission système. Repli : dernières apps ouvertes via `UsageStatsManager` (accordable par ADB). |
+| Météo | API sans clé, par exemple Open-Meteo |
+| Wi-Fi, Paramètres | `Settings.ACTION_WIFI_SETTINGS`, `Settings.ACTION_SETTINGS` |
+| Fond vidéo | Lecture matérielle (ExoPlayer), moins coûteuse qu'une animation |
+
+Les contenus affichés sont des exemples. Prime Video, Disney+ et Arte ne figurent pas dans Simple Icons ; sur la TV, les icônes viendront des apps installées.
