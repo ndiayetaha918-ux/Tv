@@ -103,8 +103,8 @@ svg,img{display:block}
 .big p{font-size:21px;margin-top:6px}
 
 /* ---------- 2 · Veille ---------- */
-.live{position:absolute;inset:-6%;z-index:-2;background:center/cover no-repeat;animation:drift 70s ease-in-out infinite alternate;will-change:transform;pointer-events:none}
-@keyframes drift{from{transform:scale(1) translate3d(-2%,1%,0)}to{transform:scale(1.12) translate3d(2%,-1.5%,0)}}
+.live{position:absolute;inset:-3%;z-index:-2;background:center/cover no-repeat;animation:drift 70s ease-in-out infinite alternate;will-change:transform;pointer-events:none}
+@keyframes drift{from{transform:scale(1) translate3d(-1.5%,.8%,0)}to{transform:scale(1.07) translate3d(1.5%,-1%,0)}}
 video.live{inset:0;width:100%;height:100%;object-fit:cover;animation:none;opacity:0;transition:opacity 1.6s}
 video.live.ok{opacity:1}
 .aur{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform}
@@ -112,7 +112,7 @@ video.live.ok{opacity:1}
 .aur.a2{right:-12%;top:8%;width:1200px;height:520px;background:radial-gradient(closest-side,rgba(150,110,255,.16),transparent);animation:float2 31s ease-in-out infinite alternate}
 @keyframes float1{to{transform:translate3d(420px,60px,0) scale(1.15)}}
 @keyframes float2{to{transform:translate3d(-380px,40px,0) scale(.9)}}
-.s2 .scrim{background:radial-gradient(1100px 620px at 50% 46%,rgba(0,0,0,.28),transparent 72%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.45))}
+.s2 .scrim{background:radial-gradient(1200px 700px at 50% 46%,rgba(4,10,20,.5),rgba(4,10,20,.18) 75%),linear-gradient(180deg,rgba(4,10,20,.25),rgba(4,10,20,0) 30%,rgba(4,10,20,0) 60%,rgba(4,10,20,.55))}
 .vc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:70px;transition:transform .7s var(--ease),opacity .5s var(--ease)}
 .vdate{font:500 36px "Inter Tight",Inter,sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.86)}
 .bigclk{display:flex;align-items:baseline;font:600 340px/.9 "Inter Tight",Inter,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-top:8px;
@@ -187,7 +187,7 @@ video.live.ok{opacity:1}
 
 /* ---------- 5 · Accueil ---------- */
 .s5{padding:48px 96px}
-.s5 .scrim{background:linear-gradient(180deg,rgba(6,6,12,.5),rgba(6,6,12,.3) 40%,rgba(6,6,12,.8))}
+.s5 .scrim{background:linear-gradient(180deg,rgba(5,8,14,.62),rgba(5,8,14,.45) 40%,rgba(5,8,14,.82))}
 .top5{display:flex;justify-content:space-between;align-items:center;height:84px}
 .hi{display:flex;align-items:center;gap:20px}
 .av5{width:60px;height:60px;border-radius:50%;background:conic-gradient(from 200deg,#ffb36b,#ff5f8a,#6aa8ff,#ffb36b);box-shadow:0 0 0 3px rgba(255,255,255,.55)}
@@ -365,7 +365,7 @@ $('#v1').innerHTML=wp(1)+`
 
 /* 2 · Veille : horloge seule sur fond vivant, OK ouvre l'accueil.
    Si un fichier vid/veille.mp4 existe, il remplace le fond animé. */
-$('#v2').innerHTML=`<div class="live" style="background-image:url(img/wp2.jpg)"></div><video class="live" muted loop playsinline preload="auto"></video><div class="aur a1"></div><div class="aur a2"></div><div class="scrim"></div>
+$('#v2').innerHTML=`<div class="live" style="background-image:url(img/photo-veille.jpg)"></div><video class="live" muted loop playsinline preload="auto"></video><div class="aur a1"></div><div class="aur a2"></div><div class="scrim"></div>
 <div class="vc"><p class="vdate date">Vendredi 20 décembre</p>
  <div class="bigclk"><span class="hh">10</span><span class="sep">:</span><span class="mm">00</span></div>
  <div class="vwx">${I.wx}<span>12° · Nuageux</span><span class="mut">↑ 15°  ↓ 8°</span></div></div>
@@ -395,7 +395,7 @@ $('#v4').innerHTML=wp(4,tints)+`
 <div class="dock4 glass"><div class="hs row">${APPS.slice(0,13).map(a=>tile(a)).join('')}${tile(ALL)}</div></div>`;
 
 /* 5 · Accueil : le grand cadre de 1 + toutes les reprises + dock qui grossit */
-$('#v5').innerHTML=wp(5,tints)+`
+$('#v5').innerHTML=`<div class="wp" style="background-image:url(img/photo-accueil.jpg)"></div><div class="scrim"></div>${tints}`+`
 <header class="top5">
  <div class="hi"><span class="av5"></span><div><b class="greet">Bonsoir</b><span class="mut date">Vendredi 20 décembre</span></div></div>
  <div class="st"><div class="f rb glass" data-name="Recherche">${I.search}</div><div class="f rb glass" data-name="Wi-Fi">${I.wifi}</div><div class="f rb glass" data-name="Paramètres">${I.gear}</div><div class="wx5">${I.wx}<span>12°</span></div><div class="clk">10:00</div></div>

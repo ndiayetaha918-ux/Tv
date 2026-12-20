@@ -28,3 +28,7 @@ Parcours principal : **Veille (2)** puis OK, **Accueil (5)**. Retour depuis l'ac
 | Fond vidéo | Lecture matérielle (ExoPlayer), moins coûteuse qu'une animation |
 
 Les contenus affichés sont des exemples. Prime Video, Disney+ et Arte ne figurent pas dans Simple Icons ; sur la TV, les icônes viendront des apps installées.
+
+## Crédits photo
+
+Fonds de la veille et de l'accueil : Wikimedia Commons, fichiers `Moraine Lake 17092005.jpg` et `Moraine Lake-Banff NP.JPG` (licence et auteur à confirmer sur leur page Commons avant toute diffusion). Les autres fonds et visuels sont générés.
