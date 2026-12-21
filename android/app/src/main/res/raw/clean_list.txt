@@ -1,0 +1,61 @@
+# IVLO TV : paquets que l'on peut désactiver (jamais désinstaller), une ligne par paquet.
+# Format : paquet|catégorie|description
+#   sur  = sans effet visible une fois IVLO TV installé
+#   choix = à décider (vous perdez la fonction décrite)
+# Les paquets absents de la TV sont ignorés. Liste lue par l'écran Nettoyage ET par tools/ivlo.sh.
+# Tout paquet protégé (système, réseau, HDMI, tuner, télécommande, Bluetooth, clavier, Play, Google Play Services,
+# fournisseurs de données, réglages, interfaces constructeur) est refusé par le code même s'il est ajouté ici.
+com.google.android.tvrecommendations|sur|Recommandations de l'ancien lanceur
+com.google.android.leanbacklauncher.recommendations|sur|Recommandations de l'ancien lanceur
+com.google.android.tvtutorials|sur|Tutoriels de la télécommande
+com.google.android.feedback|sur|Envoi de rapports à Google
+com.google.android.tv.bugreportsender|sur|Envoi de rapports de bug
+com.google.android.backdrop|sur|Économiseur « Ambient » (remplacé par IVLO Veille)
+com.google.android.apps.tv.dreamx|sur|Économiseur Google TV (remplacé par IVLO Veille)
+com.android.dreams.basic|sur|Économiseur « Couleurs »
+com.android.dreams.phototable|sur|Économiseur « Photos »
+com.android.printspooler|sur|Impression
+com.android.bips|sur|Service d'impression
+com.android.egg|sur|Easter egg Android
+com.android.htmlviewer|sur|Visionneuse HTML
+com.android.wallpaper.livepicker|sur|Fonds animés
+com.android.wallpapercropper|sur|Recadrage de fond
+com.android.wallpaperbackup|sur|Sauvegarde de fond
+com.android.calendar|sur|Agenda
+com.android.providers.calendar|sur|Stockage de l'agenda
+com.android.providers.blockednumber|sur|Numéros bloqués (téléphonie)
+com.android.providers.userdictionary|sur|Dictionnaire personnel
+com.google.android.syncadapters.calendar|sur|Synchro de l'agenda Google
+com.android.email|sur|E-mail
+com.android.gallery3d|sur|Galerie
+com.android.music|sur|Musique AOSP
+com.android.browser|sur|Navigateur AOSP
+com.android.camera2|sur|Appareil photo
+com.android.deskclock|sur|Horloge
+com.android.calculator2|sur|Calculatrice
+com.android.soundrecorder|sur|Dictaphone
+com.android.quicksearchbox|sur|Recherche rapide AOSP
+com.android.stk|sur|Outils SIM
+com.android.cellbroadcastreceiver|sur|Alertes mobiles
+com.android.mms|sur|SMS
+com.android.messaging|sur|SMS
+com.android.dialer|sur|Téléphone
+com.android.emergency|sur|Infos d'urgence (téléphone)
+com.android.bookmarkprovider|sur|Favoris du navigateur
+com.android.smspush|sur|Push SMS
+com.android.traceur|sur|Traçage système (développeurs)
+com.google.android.play.games|sur|Play Jeux
+com.google.android.videos|sur|Google TV (films)
+com.google.android.tvlauncher|choix|Ancien lanceur Google (gros gain mémoire ; à faire seulement quand IVLO TV est l'écran d'accueil)
+com.google.android.leanbacklauncher|choix|Ancien lanceur Android TV (gros gain mémoire ; à faire seulement quand IVLO TV est l'écran d'accueil)
+com.google.android.apps.tv.launcherx|choix|Lanceur Google TV (gros gain mémoire ; à faire seulement quand IVLO TV est l'écran d'accueil)
+com.google.android.katniss|choix|Assistant et recherche vocale Google (le micro de la télécommande ne servira plus)
+com.google.android.speech.pumpkin|choix|Reconnaissance vocale hors ligne
+com.google.android.tts|choix|Synthèse vocale Google
+com.google.android.apps.mediashell|choix|Chromecast intégré (plus de diffusion depuis le téléphone)
+com.google.android.youtube.tvmusic|choix|YouTube Music
+com.google.android.youtube.tvkids|choix|YouTube Kids
+com.amazon.amazonvideo.livingroom|choix|Prime Video
+com.disney.disneyplus|choix|Disney+
+com.netflix.ninja|choix|Netflix
+com.google.android.youtube.tv|choix|YouTube

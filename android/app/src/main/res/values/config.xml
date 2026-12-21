@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ordre de départ du dock : noms de paquets, séparés par des virgules.
+         Les apps listées ici passent en tête (si elles sont installées), puis les autres
+         par usage récent. Les apps absentes de la TV sont ignorées. -->
+    <string name="dock_first" translatable="false">com.google.android.youtube.tv,com.netflix.ninja</string>
+
+    <!-- Paquets à ne jamais afficher dans le dock (séparés par des virgules). -->
+    <string name="dock_hidden" translatable="false">com.ivlo.tv</string>
+
+    <!-- Météo : laisser vide tant que la source de la TV n'est pas branchée.
+         Sinon latitude et longitude (ex. 14.69 et -17.44) : une requête Open-Meteo par heure au plus. -->
+    <string name="weather_lat" translatable="false"></string>
+    <string name="weather_lon" translatable="false"></string>
+
+    <!-- Minutes sans touche sur l'accueil avant la veille (0 = jamais). -->
+    <integer name="idle_minutes">2</integer>
+
+    <!-- Nombre maximum de reprises affichées (cadre + liste). -->
+    <integer name="recent_count">5</integer>
+</resources>

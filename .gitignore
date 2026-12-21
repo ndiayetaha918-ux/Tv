@@ -1,1 +1,13 @@
 img/veille-photo.jpg
+# photo personnelle de la veille (embarquée dans l'APK local, jamais publiée)
+android/app/src/main/assets/veille.jpg
+# compilation Android
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+dist/
+*.apk
+# état local des scripts (adresse de la TV, sauvegardes, captures)
+tools/.ivlo-tv/
+tools/sauvegarde-*/

@@ -528,7 +528,7 @@ function setView(n){if(n<1||n>5)return;if(drawer)closeDrawer();
 function showSw(){const sw=$('#sw');sw.classList.add('show');clearTimeout(showSw.t);showSw.t=setTimeout(()=>sw.classList.remove('show'),2500)}
 
 /* fond de l'accueil : 3 propositions, touche W pour changer, choix mémorisé */
-const WPS=[['1','Prisme'],['2','Bulle'],['3','Ruban']];let wpi=0;
+const WPS=[['4','Montagne'],['1','Prisme'],['2','Bulle'],['3','Ruban']];let wpi=0;
 try{wpi=Math.max(0,WPS.findIndex(w=>w[0]===localStorage.getItem('tv-wp')))}catch(_){}
 function setWp(i,say){wpi=(i+WPS.length)%WPS.length;const w=WPS[wpi],el=$('#v5 .wp'),u=`img/fond-${w[0]}.jpg`,im=new Image();im.src=u;
  const go=()=>{el.style.opacity=0;setTimeout(()=>{el.style.backgroundImage=`url(${u})`;$('#v5').style.setProperty('--wpb',`url(img/fond-${w[0]}-b.jpg)`);el.style.opacity=1},say?260:0)};im.decode?im.decode().then(go,go):go();
