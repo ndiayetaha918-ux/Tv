@@ -18,7 +18,7 @@ svg,img{display:block}
 /* écrans + fonds */
 .screen{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.03);transition:opacity .5s var(--ease),transform .7s var(--ease),visibility 0s .5s;background:#07090d;isolation:isolate}
 .screen.act{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--ease),transform .7s var(--ease)}
-.s5{background:transparent;transform:none}.s2{background:#000;transform:none}
+.s5{background:transparent;transform:none}.s2{background:#000;transform:none}.s2.nophoto{background:transparent}
 #bg{position:absolute;inset:0;background:#02050b}
 #bg img,#bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #bg video{opacity:0;transition:opacity 1.2s}#bg video.ok{opacity:1}
@@ -395,12 +395,12 @@ $('#v2').innerHTML=`<div class="slides"><div class="sl"><div class="bk"></div><i
  <div class="vwx">${I.wx}<span>12° · Nuageux</span><span class="mut">↑ 15°  ↓ 8°</span></div></div>
 <div class="wake glass"><span>Appuyez sur</span><kbd>OK</kbd><span>pour ouvrir l'accueil</span></div>`;
 /* fond vivant : une seule vidéo pour la veille et l'accueil, en pause ailleurs */
-const bgv=$('#bg video');let bgOk=false,waking=false;
+const bgv=$('#bg video');let bgOk=false,waking=false,noPhoto=false;
 bgv.addEventListener('error',()=>{bgOk=false;bgv.remove()},true);
 bgv.addEventListener('playing',()=>bgv.classList.add('ok'));
 bgv.addEventListener('canplay',()=>{bgOk=true;bgPlay()},{once:true});
 bgv.src='vid/veille.mp4';
-function bgPlay(){if(!bgOk||!bgv.isConnected)return;const on=(view===5||waking)&&!document.hidden&&!document.body.classList.contains('lite');
+function bgPlay(){if(!bgOk||!bgv.isConnected)return;const on=(view===5||waking||(view===2&&noPhoto))&&!document.hidden&&!document.body.classList.contains('lite');
  if(on){if(bgv.paused)bgv.play().catch(()=>{})}else if(!bgv.paused)bgv.pause()}
 document.addEventListener('visibilitychange',bgPlay);
 
@@ -547,11 +547,11 @@ function plan([,w,h,fb]){const W=1920,H=1080,c=(v,a,b)=>Math.min(Math.max(v,a),b
  /* zoom vers les visages en gardant l'écran couvert : t' = t - (k-1)·p */
  const p=fr?{x:dw/2,y:dh/2}:{x:fx,y:fy},e={x:b.x-(k-1)*p.x,y:b.y-(k-1)*p.y};
  return{fr,dw,dh,a,e,k,right:!fr&&(b.x+fx)/W<.45}}
-const show={i:-1,t:0,on:false,L:null,order:null,
+const show={i:-1,t:0,on:false,L:null,order:null,bad:new Set(),
  start(){if(this.on)return;this.on=true;this.L=this.L||$$('#v2 .sl');if(!this.order){this.order=PH.map((_,i)=>i);for(let i=this.order.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[this.order[i],this.order[j]]=[this.order[j],this.order[i]]}}
   this.L.forEach(l=>l.an&&l.an.play());this.next()},
  stop(){this.on=false;clearTimeout(this.t);this.L&&this.L.forEach(l=>l.an&&l.an.pause())},
- next(){if(!this.on)return;this.i=(this.i+1)%PH.length;const P=PH[this.order[this.i]],src='img/photos/'+P[0],pl=plan(P),
+ next(){if(!this.on)return;if(this.bad.size>=PH.length){noPhoto=true;$('#v2').classList.add('nophoto');this.on=false;return bgPlay()}this.i=(this.i+1)%PH.length;const P=PH[this.order[this.i]],src='img/photos/'+P[0],pl=plan(P),
   cur=this.L.find(l=>l.classList.contains('on')),nx=this.L.find(l=>l!==cur),im=$('img',nx),my=this.i;
   im.src=src;const go=()=>{if(!this.on||my!==this.i)return;
    nx.classList.toggle('fr',pl.fr);$('.bk',nx).style.backgroundImage=pl.fr?`url(${src.replace('.jpg','-b.jpg')})`:'none';
@@ -562,7 +562,11 @@ const show={i:-1,t:0,on:false,L:null,order:null,
    const s2=$('#v2');if(s2.classList.contains('R')!==pl.right&&cur){s2.classList.add('sw');setTimeout(()=>{s2.classList.toggle('R',pl.right);s2.classList.remove('sw')},700)}else if(!cur)s2.classList.toggle('R',pl.right);
    nx.classList.add('on');cur&&cur.classList.remove('on');
    this.t=setTimeout(()=>this.next(),10000)};
-  im.decode?im.decode().then(go,go):go()}};
+  /* photo absente ou illisible : on passe à la suivante ; aucune photo : fond vidéo */
+  const fail=()=>{if(my!==this.i)return;this.bad.add(this.order[this.i]);
+   if(this.bad.size>=PH.length){noPhoto=true;$('#v2').classList.add('nophoto');this.on=false;bgPlay();return}this.next()};
+  if(this.bad.has(this.order[this.i]))return this.next();
+  im.decode?im.decode().then(go,fail):(im.onload=go,im.onerror=fail)}};
 
 /* retour en veille après 2 min sans action sur l'accueil */
 let idle;const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(view===5&&!drawer)setView(2)},120000)};
