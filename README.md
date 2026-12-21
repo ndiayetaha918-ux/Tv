@@ -13,10 +13,14 @@ Parcours principal : **Veille (2)** puis OK, **Accueil (5)**. Retour depuis l'ac
 | L | Mode léger : supprime le flou et fige les animations décoratives |
 | F | Compteur FPS |
 
-- **2 · Veille** : horloge seule sur le fond vivant, logo IVLO TV, OK ouvre l'accueil.
-- **5 · Accueil** : grand cadre "On reprend ?", liste des reprises de toutes les apps, rangée "Mes applications" où l'app choisie monte et affiche son nom. La rangée ne glisse que quand le focus approche d'un bord (transform GPU), avec un fondu latéral du côté où des icônes dépassent.
+- **2 · Veille** : diaporama des photos de `img/photos/` (non versionnées : à déposer sur l'appareil), cadré sur les visages, avec l'horloge et le logo IVLO TV ; OK ouvre l'accueil.
+  - Les visages sont détectés une fois par photo (YuNet/OpenCV ici, ML Kit sur la TV) et le résultat est gardé avec la photo.
+  - Photo plus haute que l'écran : elle descend lentement depuis le plus haut possible, sans jamais sortir les visages du cadre.
+  - Photo trop petite pour remplir l'écran sans flou, ou gros plan dont le visage ne tiendrait pas : la photo reste entière, posée sur son propre reflet flouté.
+  - L'horloge passe du côté opposé aux visages ; seuls transform et opacity sont animés.
+- **5 · Accueil** : grand cadre "On reprend ?", liste des reprises de toutes les apps, cadre "On reprend ?" en verre avec ambilight (halo coloré pris sur l'image en cours), rangée "Mes applications" où l'app choisie grossit dans le dock avec un reflet et un point, sans anneau. La rangée ne glisse que quand le focus approche d'un bord (transform GPU), avec un fondu latéral du côté où des icônes dépassent.
 
-La veille et l'accueil partagent une seule vidéo en boucle (`vid/veille.mp4`, 20 s, 1080p30, aurore sur un lac de montagne), mise en pause sur les autres écrans, quand l'onglet est caché, et sur l'accueil en mode léger. `img/live-poster.jpg` sert d'image de secours.
+L'accueil a une vidéo en boucle (`vid/veille.mp4`, 20 s, 1080p30, aurore sur un lac de montagne), mise en pause sur les autres écrans (veille comprise), quand l'onglet est caché, et sur l'accueil en mode léger. `img/live-poster.jpg` sert d'image de secours.
 - **1 · Reprendre**, **3 · Grille**, **4 · Halo** : variantes.
 
 ## Faisabilité sur Android TV
@@ -33,4 +37,4 @@ Les contenus affichés sont des exemples. Prime Video, Disney+ et Arte ne figure
 
 ## Visuels
 
-Tous les fonds, vignettes et la vidéo de fond sont générés (canvas + ffmpeg), sans photo tierce. Logos : simple-icons (CC0).
+Tous les fonds, vignettes et la vidéo de fond sont générés (canvas + ffmpeg). Les photos personnelles de la veille ne sont pas dans le dépôt. Logos : simple-icons (CC0).
