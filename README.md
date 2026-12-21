@@ -13,10 +13,15 @@ Parcours principal : **Veille (2)** puis OK, **Accueil (5)**. Retour depuis l'ac
 | L | Mode léger : supprime le flou et fige les animations décoratives |
 | F | Compteur FPS |
 
-- **2 · Veille** : grande horloge seule sur le fond vidéo nature en boucle, logo IVLO TV ; OK ouvre l'accueil.
-- **5 · Accueil** : liste des reprises de toutes les apps, grand cadre "On reprend ?" avec un bord en verre liquide (image pré-floutée, aucun flou calculé en direct) et un ambilight discret, rangée "Mes applications" où l'app choisie remonte avec l'anneau, un reflet et un point. Fond fixe au choix parmi 4 (touche W) : Graphite, Ardoise, Dunes, Brume, en 3840×2160. La rangée ne glisse que quand le focus approche d'un bord (transform GPU), avec un fondu latéral du côté où des icônes dépassent.
+- **2 · Veille** : photo fixe (`img/veille-photo.jpg`, à déposer sur l'appareil, non versionnée), horloge en bas à gauche, logo IVLO TV ; OK ouvre l'accueil.
+- **5 · Accueil** : liste des reprises de toutes les apps, grand cadre "On reprend ?" avec un bord en verre liquide et un ambilight discret, rangée "Mes applications" où l'app choisie remonte avec l'anneau, un reflet et un point. 3 fonds au choix (touche W) : Prisme, Bulle, Ruban. La rangée ne glisse que quand le focus approche d'un bord (transform GPU), avec un fondu latéral du côté où des icônes dépassent.
 
-La veille a une vidéo en boucle (`vid/veille.mp4`, 20 s, 1080p30, aurore sur un lac de montagne), mise en pause sur tous les autres écrans et quand l'onglet est caché. L'accueil a un fond fixe : le verre n'a pas à se recalculer à chaque image de vidéo. `img/live-poster.jpg` sert d'image de secours.
+Allègement pour une TV peu puissante (mesuré dans un navigateur sans carte graphique, accueil au repos : 15 puis 60 images/s) :
+- aucune vidéo : la veille est une photo fixe ;
+- verre « figé » sur l'accueil : le fond étant fixe, son flou est calculé une fois (`fond-N-b.jpg`) et chaque panneau en affiche sa portion, au lieu d'un `backdrop-filter` recalculé à chaque image ;
+- bord en verre du cadre "On reprend ?" intégré à l'image (`c*-hero.jpg`) : un seul calque à fondre au changement de reprise ;
+- l'anneau ne tourne que sur les petits éléments ; fixe sur les grands cadres ;
+- plus de teinte colorée animée sous le verre de l'accueil.
 - **1 · Reprendre**, **3 · Grille**, **4 · Halo** : variantes.
 
 ## Faisabilité sur Android TV
@@ -27,10 +32,10 @@ La veille a une vidéo en boucle (`vid/veille.mp4`, 20 s, 1080p30, aurore sur un
 | "En cours sur vos apps" | Canal système Watch Next (`TvContractCompat.WatchNextPrograms`) : titre, épisode, image, position. À vérifier sur la TV : la lecture des programmes des autres apps peut exiger une permission système. Repli : dernières apps ouvertes via `UsageStatsManager` (accordable par ADB). |
 | Météo | API sans clé, par exemple Open-Meteo |
 | Wi-Fi, Paramètres | `Settings.ACTION_WIFI_SETTINGS`, `Settings.ACTION_SETTINGS` |
-| Fond vidéo | Lecture matérielle (ExoPlayer), moins coûteuse qu'une animation |
+| Verre | Flou du fond calculé une fois (RenderEffect ou bitmap pré-flouté), jamais à chaque image |
 
 Les contenus affichés sont des exemples. Prime Video, Disney+ et Arte ne figurent pas dans Simple Icons ; sur la TV, les icônes viendront des apps installées.
 
 ## Visuels
 
-Tous les fonds, vignettes et la vidéo de fond sont générés (canvas + ffmpeg). Logos : simple-icons (CC0).
+Vignettes générées (canvas). Fonds de l'accueil fournis par l'utilisateur. Logos : simple-icons (CC0).

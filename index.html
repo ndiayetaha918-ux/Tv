@@ -20,8 +20,6 @@ svg,img{display:block}
 .screen.act{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--ease),transform .7s var(--ease)}
 .s2,.s5{background:transparent;transform:none}
 #bg{position:absolute;inset:0;background:#02050b}
-#bg img,#bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#bg video{opacity:0;transition:opacity 1.2s}#bg video.ok{opacity:1}
 .screen:not(.act),.screen:not(.act) *{animation-play-state:paused!important}
 .wp,.scrim,.tint{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .wp{background:center/cover no-repeat}
@@ -108,21 +106,21 @@ svg,img{display:block}
 .big p{font-size:21px;margin-top:6px}
 
 /* ---------- 2 · Veille ---------- */
-.s2 .scrim{background:radial-gradient(1200px 700px at 50% 46%,rgba(2,6,12,.3),rgba(2,6,12,0) 75%),linear-gradient(180deg,rgba(2,6,12,0) 65%,rgba(2,6,12,.45))}
-.vc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:70px;transition:transform .55s var(--ease),opacity .4s var(--ease)}
-.vdate{font:500 36px "Inter Tight",Inter,sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.86)}
-.bigclk{display:flex;align-items:baseline;font:500 340px/.9 "Inter Tight",Inter,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-top:8px;
- background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.78));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 50px rgba(0,0,0,.35))}
+.s2 .vbg{position:absolute;inset:0;z-index:-1;background:url(img/veille-photo.jpg) 50% 35%/cover no-repeat,#05070a}
+.s2 .scrim{background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,.22) 32%,rgba(0,0,0,0) 52%),linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 18%)}
+.vc{position:absolute;left:96px;bottom:70px;display:flex;flex-direction:column;align-items:flex-start;transform-origin:0 100%;transition:transform .55s var(--ease),opacity .4s var(--ease)}
+.vdate{font:500 32px "Inter Tight",Inter,sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.88)}
+.bigclk{display:flex;align-items:baseline;font:500 210px/.86 "Inter Tight",Inter,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:6px -.02em 0;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.35)}
 .bigclk .sep{margin:0 .02em;position:relative;top:-.05em}
-.vwx{display:flex;align-items:center;gap:16px;font:400 30px Inter,sans-serif;color:rgba(255,255,255,.9);margin-top:34px}
-.vwx svg{width:46px;height:46px}
+.vwx{display:flex;align-items:center;gap:14px;font:400 26px Inter,sans-serif;color:rgba(255,255,255,.9);margin-top:20px}
+.vwx svg{width:38px;height:38px}
 .vwx .mut{font-size:24px;margin-left:6px}
-.wake{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:16px 26px 16px 30px;border-radius:40px;font-size:24px;white-space:nowrap;animation:breathe 2.8s ease-in-out infinite;transition:opacity .4s}
+.wake{position:absolute;right:96px;bottom:84px;display:flex;align-items:center;gap:16px;padding:16px 26px 16px 30px;border-radius:40px;font-size:24px;white-space:nowrap;animation:breathe 2.8s ease-in-out infinite;transition:opacity .4s}
 .wake kbd{font:700 19px Inter,sans-serif;padding:8px 15px;border-radius:12px;background:#fff;color:#0b0e14;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 @keyframes breathe{50%{opacity:.5}}
 .wake.nudge{animation:nudge .5s var(--ease)}
-@keyframes nudge{30%{transform:translate(-50%,-10px)}}
-.s2.out .vc{transform:scale(1.06);opacity:0}
+@keyframes nudge{30%{transform:translateY(-10px)}}
+.s2.out .vc{transform:scale(1.04);opacity:0}
 .s2.enter .vc{animation:vin .8s var(--ease) both}
 @keyframes vin{from{opacity:0;transform:scale(.96)}}
 .brand{display:flex;align-items:center;gap:14px}
@@ -188,7 +186,18 @@ svg,img{display:block}
 
 /* ---------- 5 · Accueil ---------- */
 .s5{padding:48px 96px}
-.s5 .scrim{background:linear-gradient(180deg,rgba(3,6,12,.25),rgba(3,6,12,0) 40%,rgba(3,6,12,.45))}
+/* verre « figé » : le fond de l'accueil est fixe, donc son flou est calculé une fois pour toutes
+   (fond-N-b.jpg) et chaque panneau en affiche la portion qui se trouve derrière lui.
+   Même rendu que backdrop-filter, sans aucun flou recalculé pendant la navigation. */
+.s5 .glass.fz{-webkit-backdrop-filter:none;backdrop-filter:none;
+ background:radial-gradient(130% 100% at 0% 0%,rgba(255,255,255,.2),rgba(255,255,255,0) 48%),linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.035)),
+  linear-gradient(180deg,rgba(3,6,12,.45),rgba(3,6,12,.3) 45%,rgba(3,6,12,.62)) var(--fx) var(--fy)/1920px 1080px no-repeat,var(--wpb) var(--fx) var(--fy)/1920px 1080px no-repeat}
+.s5 .glass.fz.f.on{background:radial-gradient(130% 100% at 0% 0%,rgba(255,255,255,.3),rgba(255,255,255,0) 50%),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06)),
+  linear-gradient(180deg,rgba(3,6,12,.45),rgba(3,6,12,.3) 45%,rgba(3,6,12,.62)) var(--fx) var(--fy)/1920px 1080px no-repeat,var(--wpb) var(--fx) var(--fy)/1920px 1080px no-repeat}
+.s5 .src{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.5)}
+/* grands cadres : anneau fixe (le faire tourner repeint une grande surface à chaque image) */
+.h5.on::after,.hero.on::after,.card.on::after{animation:none;--a:215deg}
+.s5 .scrim{background:linear-gradient(180deg,rgba(3,6,12,.45),rgba(3,6,12,.3) 45%,rgba(3,6,12,.62))}
 .s5 .wp{transition:opacity .6s var(--ease)}
 .top5{display:flex;justify-content:space-between;align-items:center;height:84px}
 .st{display:flex;align-items:center;gap:20px}
@@ -200,8 +209,8 @@ svg,img{display:block}
 .g5{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:40px;height:584px;margin-top:24px}
 .h5{--r:44px;--s:1.02;isolation:isolate;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
 .h5 .shade{background:linear-gradient(90deg,rgba(6,8,14,.86),rgba(6,8,14,.25) 60%,rgba(6,8,14,0)),linear-gradient(0deg,rgba(6,8,14,.7),transparent 55%)}
-/* bord en verre liquide : une bande de 14 px montre l'image floutée et éclaircie
-   (version pré-floutée : aucun flou calculé en direct, donc rien à refaire à chaque image),
+/* bord en verre liquide : la bande floutée et éclaircie de 14 px est déjà intégrée à l'image
+   du cadre (c*-hero.jpg) : un seul calque à fondre quand on change de reprise,
    liseré clair + reflet arc-en-ciel discret à l'extérieur, filet fin à l'intérieur */
 .rim{position:absolute;inset:0;border-radius:inherit;padding:14px;pointer-events:none;
  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08));
@@ -209,14 +218,13 @@ svg,img{display:block}
 .rim::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;
  background:conic-gradient(from 200deg,rgba(255,255,255,.1) 0deg,rgba(120,210,255,.55) 22deg,rgba(175,140,255,.5) 40deg,rgba(255,135,205,.45) 58deg,rgba(255,215,140,.42) 76deg,rgba(255,255,255,.12) 100deg,rgba(255,255,255,.1) 175deg,rgba(130,255,215,.36) 198deg,rgba(120,175,255,.42) 216deg,rgba(225,140,255,.38) 234deg,rgba(255,255,255,.1) 258deg),linear-gradient(140deg,rgba(255,255,255,.7),rgba(255,255,255,.1) 35%,rgba(255,255,255,.05) 60%,rgba(255,255,255,.45));
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.rim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:opacity .6s var(--ease)}
-.rim{isolation:isolate}
+.h5 .shade{inset:14px;border-radius:30px}
 .rim::after{content:"";position:absolute;inset:13px;border-radius:calc(var(--r) - 13px);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 18px rgba(0,0,0,.25)}
 
 .amb{position:absolute;inset:-46px -54px;z-index:-1;pointer-events:none;opacity:.32;
  -webkit-mask:linear-gradient(90deg,transparent,#000 70px,#000 calc(100% - 70px),transparent),linear-gradient(transparent,#000 60px,#000 calc(100% - 60px),transparent);-webkit-mask-composite:source-in;
  mask:linear-gradient(90deg,transparent,#000 70px,#000 calc(100% - 70px),transparent) intersect,linear-gradient(transparent,#000 60px,#000 calc(100% - 60px),transparent)}
-.amb img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transition:opacity 1s var(--ease)}
+.amb img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transition:opacity .5s var(--ease)}
 .h5 .htxt{bottom:46px}
 .htxt>*{transition:opacity .25s,transform .35s var(--ease)}
 .h5 .k{font-size:28px;font-weight:600;color:rgba(255,255,255,.82);margin-top:24px}
@@ -294,7 +302,7 @@ svg,img{display:block}
 </head>
 <body>
 <div id="stage">
-  <div id="bg"><img src="img/live-poster.jpg" alt=""><video muted loop playsinline preload="auto"></video></div>
+  <div id="bg"></div>
   <section class="screen s1" id="v1"></section>
   <section class="screen s2" id="v2"></section>
   <section class="screen s3" id="v3"></section>
@@ -354,7 +362,7 @@ const ALL={n:'Toutes les apps',c:'rgba(255,255,255,.16)',t:'#fff',g:I.grid,act:'
 const A=n=>APPS.find(a=>a.n===n);
 const gl=a=>a.g||mark(a.k);
 const logo=a=>`<span class="logo" style="--c:${a.c};--t:${a.t}">${gl(a)}</span>`;
-const glow=i=>`img/c${i}-glow.jpg`;
+const glow=i=>`img/c${i}-glow.jpg`,hero=i=>`img/c${i}-hero.jpg`;
 const tile=(a,x='')=>`<div class="f app ${x}" data-name="${a.n}"${a.act?` data-act="${a.act}"`:''} data-tint="${a.h||(a.c.startsWith('#')?a.c:'')}" style="--c:${a.c};--t:${a.t}"><span class="gl">${gl(a)}</span><span class="lb">${a.n}</span></div>`;
 
 /* reprises d'exemple : sur Android TV, elles viennent du canal système « À suivre » (Watch Next) */
@@ -388,22 +396,15 @@ $('#v1').innerHTML=wp(1)+`
 <div class="row">${['Apple TV','MUBI','Spotify','Twitch','Chaînes TV','Plex','Crunchyroll'].map(n=>tile(A(n))).join('')}${tile(ALL)}</div>`;
 
 /* 2 · Veille : horloge seule sur fond vivant, OK ouvre l'accueil.
-   Si un fichier vid/veille.mp4 existe, il remplace le fond animé. */
-/* 2 · Veille : horloge seule sur le fond vivant partagé (#bg), OK ouvre l'accueil */
-$('#v2').innerHTML=`<div class="scrim"></div><div class="brand"><b>IVLO</b><span>TV</span></div>
+ */
+/* photo fixe (aucune vidéo à décoder), horloge en bas à gauche */
+$('#v2').innerHTML=`<div class="vbg"></div><div class="scrim"></div><div class="brand"><b>IVLO</b><span>TV</span></div>
 <div class="vc"><p class="vdate date">Vendredi 20 décembre</p>
  <div class="bigclk"><span class="hh">10</span><span class="sep">:</span><span class="mm">00</span></div>
  <div class="vwx">${I.wx}<span>12° · Nuageux</span><span class="mut">↑ 15°  ↓ 8°</span></div></div>
 <div class="wake glass"><span>Appuyez sur</span><kbd>OK</kbd><span>pour ouvrir l'accueil</span></div>`;
 /* fond vivant : une seule vidéo pour la veille et l'accueil, en pause ailleurs */
-const bgv=$('#bg video');let bgOk=false;
-bgv.addEventListener('error',()=>{bgOk=false;bgv.remove()},true);
-bgv.addEventListener('playing',()=>bgv.classList.add('ok'));
-bgv.addEventListener('canplay',()=>{bgOk=true;bgPlay()},{once:true});
-bgv.src='vid/veille.mp4';
-function bgPlay(){if(!bgOk||!bgv.isConnected)return;const on=view===2&&!document.hidden;
- if(on){if(bgv.paused)bgv.play().catch(()=>{})}else if(!bgv.paused)bgv.pause()}
-document.addEventListener('visibilitychange',bgPlay);
+
 
 /* 3 · Grille : la rangée d'apps est sous le pli, on descend pour la faire monter */
 $('#v3').innerHTML=wp(3)+`
@@ -428,13 +429,13 @@ $('#v4').innerHTML=wp(4,tints)+`
 <div class="dock4 glass"><div class="hs"><div class="trk row">${APPS.slice(0,13).map(a=>tile(a)).join('')}${tile(ALL)}</div></div></div>`;
 
 /* 5 · Accueil : le grand cadre de 1 + toutes les reprises + dock qui grossit */
-$('#v5').innerHTML=`<div class="wp"></div><div class="scrim"></div>${tints}`+`
+$('#v5').innerHTML=`<div class="wp"></div><div class="scrim"></div>`+`
 <header class="top5">
  <div class="brand"><b>IVLO</b><span>TV</span></div>
  <div class="st"><div class="f rb glass" data-name="Recherche">${I.search}</div><div class="f rb glass" data-name="Wi-Fi">${I.wifi}</div><div class="f rb glass" data-name="Paramètres">${I.gear}</div><div class="wx5">${I.wx}<span>12°</span></div><div class="clk">10:00</div></div>
 </header>
 <div class="g5">
- <div class="f h5" data-ci="0" data-name="Netflix" data-start><div class="amb"><img class="ga" src="${glow(0)}" alt=""><img class="gb" src="${glow(0)}" alt="" style="opacity:0"></div><div class="art"><img class="ia" src="${img(0)}" alt=""><img class="ib" src="${img(0)}" alt="" style="opacity:0"></div><div class="shade"></div><div class="rim"><img class="ra" src="img/c0-rim.jpg" alt=""><img class="rb" src="img/c0-rim.jpg" alt="" style="opacity:0"></div>
+ <div class="f h5" data-ci="0" data-name="Netflix" data-start><div class="amb"><img class="ga" src="${glow(0)}" alt=""><img class="gb" src="${glow(0)}" alt="" style="opacity:0"></div><div class="art"><img class="ia" src="${hero(0)}" alt=""><img class="ib" src="${hero(0)}" alt="" style="opacity:0"></div><div class="shade"></div><div class="rim"></div>
   <div class="htxt"><span class="hs5"></span><p class="k">On reprend ?</p><p class="ttl"></p><p class="sub mut"></p>
    <div class="act5"><span class="btn">${I.play}Reprendre</span><div class="bar"><i></i></div><span class="mut l"></span></div></div></div>
  <div class="list glass"><h3>En cours sur vos apps</h3>
@@ -450,7 +451,7 @@ $('#drawer .agrid').innerHTML=APPS.map(a=>tile(a)).join('');
 const pad=n=>String(n).padStart(2,'0');let lastT='';
 function tick(){const d=new Date(),hh=pad(d.getHours()),mm=pad(d.getMinutes()),t=hh+':'+mm;if(t===lastT)return;lastT=t;
  const ds=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),D=ds[0].toUpperCase()+ds.slice(1);
- $$('.clk').forEach(e=>e.textContent=t);$$('.date').forEach(e=>e.textContent=D);$('#v2 .hh').textContent=hh;$('#v2 .mm').textContent=mm}
+ $$('.clk').forEach(e=>e.textContent=t);typeof frost==='function'&&frost();$$('.date').forEach(e=>e.textContent=D);$('#v2 .hh').textContent=hh;$('#v2 .mm').textContent=mm}
 tick();setInterval(tick,1000);
 
 /* mise à l'échelle 1920×1080 */
@@ -481,9 +482,8 @@ let tok=0;
 function hero5(i){const h=$('#v5 .h5'),c=CONT[i];if(h.dataset.ci==i&&h.dataset.ready)return;h.dataset.ci=i;h.dataset.name=c.app;h.dataset.ready=1;const my=++tok;
  $$('#v5 .it').forEach(e=>e.classList.toggle('cur',e.dataset.ci==i));
  const a=$('.ia',h),b=$('.ib',h),front=b.style.opacity==='1'?b:a,back=front===a?b:a;
- back.src=img(i);const ga=$('.ga',h),gb=$('.gb',h),gf=front===a?ga:gb,gk=gf===ga?gb:ga;gk.src=glow(i);
- const ra=$('.ra',h),rb=$('.rb',h),rf=front===a?ra:rb,rk=rf===ra?rb:ra;rk.src=`img/c${i}-rim.jpg`;
- const go=()=>{if(my!==tok)return;back.style.opacity=1;front.style.opacity=0;gk.style.opacity=1;gf.style.opacity=0;rk.style.opacity=1;rf.style.opacity=0};back.decode?back.decode().then(go,go):go();
+ back.src=hero(i);const ga=$('.ga',h),gb=$('.gb',h),gf=front===a?ga:gb,gk=gf===ga?gb:ga;gk.src=glow(i);
+ const go=()=>{if(my!==tok)return;back.style.opacity=1;front.style.opacity=0;gk.style.opacity=1;gf.style.opacity=0};back.decode?back.decode().then(go,go):go();
  const t=$('.htxt',h);t.classList.add('swap');
  clearTimeout(hero5.t);hero5.t=setTimeout(()=>{$('.hs5',t).innerHTML=src(c);$('.ttl',t).textContent=c.t;$('.sub',t).textContent=c.s;$('.bar i',t).style.width=c.p+'%';$('.l',t).textContent=c.left;t.classList.remove('swap')},170)}
 /* teinte ambiante (4 et 5) */
@@ -519,7 +519,7 @@ function back(){if(drawer){closeDrawer();return focus(opener)}
 function wake(){const s=$('#v2');if(s.classList.contains('out'))return;s.classList.add('out');delete last[5];
  setTimeout(()=>{if(view===2)setView(5)},240);setTimeout(()=>s.classList.remove('out'),900)}
 function setView(n){if(n<1||n>5)return;if(drawer)closeDrawer();
- $$('.screen').forEach((s,i)=>s.classList.toggle('act',i===n-1));const from=view;view=n;cur&&cur.classList.remove('on');cur=null;bgPlay();
+ $$('.screen').forEach((s,i)=>s.classList.toggle('act',i===n-1));const from=view;view=n;cur&&cur.classList.remove('on');cur=null;
  $$('#sw [data-v]').forEach(s=>s.classList.toggle('on',+s.dataset.v===n));
  if(location.hash.slice(1)!==names[n])history.replaceState(null,'','#'+names[n]);
  if(n===5){const s=$('#v5');s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter');clearTimeout(setView.e);setView.e=setTimeout(()=>s.classList.remove('enter'),1100)}
@@ -527,13 +527,17 @@ function setView(n){if(n<1||n>5)return;if(drawer)closeDrawer();
  focus(last[n]||$('[data-start]',scope()));$$('.hs',scope()).forEach(edges);showSw()}
 function showSw(){const sw=$('#sw');sw.classList.add('show');clearTimeout(showSw.t);showSw.t=setTimeout(()=>sw.classList.remove('show'),2500)}
 
-/* fond de l'accueil : 4 propositions, touche W pour changer, choix mémorisé */
-const WPS=[['graphite','Graphite'],['ardoise','Ardoise'],['sable','Dunes'],['brume','Brume']];let wpi=0;
+/* fond de l'accueil : 3 propositions, touche W pour changer, choix mémorisé */
+const WPS=[['1','Prisme'],['2','Bulle'],['3','Ruban']];let wpi=0;
 try{wpi=Math.max(0,WPS.findIndex(w=>w[0]===localStorage.getItem('tv-wp')))}catch(_){}
 function setWp(i,say){wpi=(i+WPS.length)%WPS.length;const w=WPS[wpi],el=$('#v5 .wp'),u=`img/fond-${w[0]}.jpg`,im=new Image();im.src=u;
- const go=()=>{el.style.opacity=0;setTimeout(()=>{el.style.backgroundImage=`url(${u})`;el.style.opacity=1},say?260:0)};im.decode?im.decode().then(go,go):go();
+ const go=()=>{el.style.opacity=0;setTimeout(()=>{el.style.backgroundImage=`url(${u})`;$('#v5').style.setProperty('--wpb',`url(img/fond-${w[0]}-b.jpg)`);el.style.opacity=1},say?260:0)};im.decode?im.decode().then(go,go):go();
  try{localStorage.setItem('tv-wp',w[0])}catch(_){}if(say)toast('Fond : '+w[1])}
 setWp(wpi);
+/* position de chaque panneau dans l'écran (sans les transform), pour caler son verre figé */
+function frost(){$$('#v5 .glass').forEach(el=>{let x=0,y=0,e=el;while(e&&e!==stage){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}
+ el.style.setProperty('--fx',-x+'px');el.style.setProperty('--fy',-y+'px');el.classList.add('fz')})}
+frost();document.fonts&&document.fonts.ready.then(frost);
 
 /* retour en veille après 2 min sans action sur l'accueil */
 let idle;const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(view===5&&!drawer)setView(2)},120000)};
@@ -563,7 +567,7 @@ stage.addEventListener('click',e=>{poke();if(e.target.closest('#sw'))return;if(v
 $$('#sw [data-v]').forEach(s=>s.onclick=()=>setView(+s.dataset.v));
 
 /* mode léger + compteur FPS */
-function lite(){const on=document.body.classList.toggle('lite');setTimeout(bgPlay);$('#liteb').classList.toggle('on',on);try{localStorage.setItem('tv-lite',on?1:0)}catch(_){}}
+function lite(){const on=document.body.classList.toggle('lite');$('#liteb').classList.toggle('on',on);try{localStorage.setItem('tv-lite',on?1:0)}catch(_){}}
 $("#liteb").onclick=lite;$("#wpb").onclick=()=>setWp(wpi+1,true);
 try{if(localStorage.getItem('tv-lite')==='1')lite()}catch(_){}
 let fpsOn=false;
